@@ -1,6 +1,7 @@
 body {
   min-height: 100vh;
   margin: 0;
+  position: relative;
   display: grid;
   place-items: center;
   padding: 2rem;
@@ -10,57 +11,175 @@ body {
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(111, 90, 255, 0.9) 0%,
+      transparent 33%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(255, 110, 185, 0.9) 0%,
+      transparent 26%
+    ),
+    linear-gradient(180deg, #111626 0%, #141d44 45%, #0b142d 100%);
+  color: #f4f7ff;
+  overflow: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+body::before {
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(255, 255, 255, 0.24),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(255, 255, 255, 0.18),
+      transparent 22%
+    );
+}
+
+body::after {
+  width: 25rem;
+  height: 25rem;
+  top: -6rem;
+  right: -6rem;
   background: radial-gradient(
-    circle at top,
-    #f4f7ff 0%,
-    #d6e2ff 55%,
-    #8da1ff 100%
+    circle,
+    rgba(255, 255, 255, 0.28),
+    transparent 55%
   );
-  color: #102a43;
+  filter: blur(18px);
 }
 
 button {
+  position: relative;
   margin: 0;
-  padding: 1rem 1.8rem;
+  padding: 1.2rem 2.2rem;
   border: none;
   border-radius: 999px;
-  background: #3b5bff;
-  color: white;
+  background: linear-gradient(135deg, #8f7cff 0%, #5874ff 45%, #2f47ff 100%);
+  color: #ffffff;
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
-  letter-spacing: 0.02em;
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-  box-shadow: 0 14px 30px rgba(59, 91, 255, 0.18);
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease,
+    background 0.25s ease;
+  box-shadow: 0 16px 48px rgba(59, 91, 255, 0.32);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
 }
 
 button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 34px rgba(59, 91, 255, 0.22);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 26px 62px rgba(59, 91, 255, 0.26);
+  filter: brightness(1.08);
+  background: linear-gradient(135deg, #7d8cff 0%, #5f75ff 45%, #3d56ff 100%);
 }
 
 button:active {
-  transform: translateY(0);
-  box-shadow: 0 10px 22px rgba(59, 91, 255, 0.2);
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 11px 24px rgba(59, 91, 255, 0.2);
 }
 
 button:focus {
-  outline: 3px solid rgba(59, 91, 255, 0.28);
+  outline: 3px solid rgba(89, 110, 255, 0.35);
   outline-offset: 4px;
 }
 
+button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at top left,
+    rgba(255, 255, 255, 0.22),
+    transparent 60%
+  );
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
 #quote {
+  position: relative;
+  width: min(100%, 28rem);
   max-width: 28rem;
-  margin: 0;
-  font-size: 1.3rem;
-  line-height: 1.75;
+  margin: 1.5rem 0 0;
+  min-height: 4.2rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
   text-align: center;
-  padding: 1.4rem 1.6rem;
-  border-radius: 1.5rem;
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 16px 40px rgba(16, 42, 67, 0.12);
+  padding: 1.2rem 1.4rem;
+  border-radius: 1.6rem;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 26, 59, 0.96),
+    rgba(24, 36, 74, 0.9)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f8fbff;
+  box-shadow: 0 24px 56px rgba(16, 42, 67, 0.22);
+  backdrop-filter: blur(14px);
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+#quote::before {
+  content: "“";
+  position: absolute;
+  top: 0.9rem;
+  left: 1.2rem;
+  font-size: 4.2rem;
+  color: rgba(59, 91, 255, 0.14);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+#quote::after {
+  content: "”";
+  position: absolute;
+  bottom: 0.9rem;
+  right: 1.2rem;
+  font-size: 4.2rem;
+  color: rgba(59, 91, 255, 0.14);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+#quote::before,
+#quote::after {
+  text-shadow: 0 4px 10px rgba(16, 42, 67, 0.08);
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
 }
 
 @media (max-width: 640px) {
@@ -70,11 +189,13 @@ button:focus {
 
   button {
     width: 100%;
-    max-width: 20rem;
+    max-width: 22rem;
   }
 
   #quote {
     width: 100%;
     font-size: 1.15rem;
+    padding: 1.5rem 1.6rem;
+    min-height: 5.5rem;
   }
 }
